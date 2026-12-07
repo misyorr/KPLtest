@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d50">
+<title>快来测测你的KPL身份吧｜重生之我在KPL打比赛</title>
+<style>
+:root{--navy:#102d50;--blue:#1d4774;--mid:#47739d;--pale:#edf3f8;--paper:#fff;--ink:#20364c;--muted:#718397;--line:#dce6ef;--gold:#d7b66d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#eaf0f6,#f8fafc 48%,#e7eef5);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;cursor:pointer}.shell{width:min(100% - 30px,850px);margin:0 auto;padding:26px 0 48px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 4px 20px;color:var(--navy)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.brand-mark{width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 20px #102d5025}.brand-name{font-size:clamp(15px,3vw,22px);line-height:1.1}.brand-sub{font-size:11px;color:#718397;letter-spacing:1.5px;margin-top:4px}.edition{font-size:12px;color:#718397;letter-spacing:2px;text-align:right}
+.panel{background:#fff;border:1px solid #e0e8ef;border-radius:30px;box-shadow:0 18px 50px #18375412;overflow:hidden}
+.hero{padding:clamp(30px,7vw,62px) clamp(20px,6vw,58px) 42px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:4px;color:#7890a8;font-weight:800}
+h1{font-size:clamp(29px,6vw,48px);line-height:1.2;color:var(--navy);margin:17px 0 12px;font-weight:950;letter-spacing:1px}
+.lead{font-size:clamp(14px,2.8vw,18px);color:#75869a;line-height:1.9;margin:0 auto;max-width:600px}
+.trophy{width:88px;height:88px;margin:30px auto 22px;border-radius:26px;background:linear-gradient(145deg,#193e66,#0d2948);display:grid;place-items:center;color:#e8d49c;font-size:43px;box-shadow:0 14px 28px #102d5030}
+.primary{border:0;background:var(--navy);color:white;border-radius:999px;padding:15px 36px;font-weight:800;letter-spacing:1px;box-shadow:0 9px 22px #102d5028;transition:.2s}.primary:hover{transform:translateY(-2px);background:#1c4775}
+.ghost{border:1px solid #cbd8e4;background:white;color:var(--navy);border-radius:999px;padding:12px 22px;font-weight:750}
+.note{font-size:12px;color:#94a2b0;margin-top:18px;line-height:1.8}.creator-note{max-width:690px;margin:24px auto 30px;padding:0 8px;color:#12375e;text-align:left;font-size:clamp(13px,2.6vw,16px);line-height:1.95;font-weight:650;letter-spacing:.2px}
+.creator-note p{margin:0 0 9px}.creator-note p:last-child{margin-bottom:0}
+.creator-note strong{color:#111;font-weight:950;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 clamp(18px,5vw,48px) 30px}.feature{padding:15px 8px;border:1px solid var(--line);border-radius:15px;background:#f8fafc;text-align:center}.feature b{display:block;color:var(--navy);font-size:15px}.feature span{font-size:11px;color:#8b9aaa}
+.quiz{padding:clamp(22px,5vw,42px)}.quiz-head{display:flex;justify-content:space-between;align-items:center;color:#7d8fa1;font-size:13px;font-weight:700}.progress{height:8px;border-radius:20px;background:#e7edf3;margin:15px 0 30px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#173b62,#7899b7);border-radius:20px;transition:width .35s}
+.q-kicker{color:#8093a6;letter-spacing:3px;font-size:11px;font-weight:900}.question{font-size:clamp(22px,4.5vw,30px);line-height:1.5;color:var(--navy);margin:12px 0 24px;font-weight:850}
+.options{display:grid;gap:12px}.option{width:100%;text-align:left;border:1.5px solid #e0e8ef;background:#fbfcfd;color:#334b62;border-radius:17px;padding:17px 18px;display:flex;align-items:center;gap:14px;transition:.2s;line-height:1.6}.option:hover{border-color:#829db8;background:#f1f5f9;transform:translateY(-1px)}.option.selected{border-color:var(--navy);background:#edf3f8;box-shadow:inset 0 0 0 1px var(--navy)}.letter{flex:0 0 30px;height:30px;border-radius:10px;background:#e9eff5;color:#46627d;display:grid;place-items:center;font-size:12px;font-weight:900}.selected .letter{background:var(--navy);color:white}
+.quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}.quiz-actions button{min-width:110px}.fade{animation:fade .32s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result-wrap{padding:clamp(16px,4vw,34px);background:#f1f6fa}.result-intro{text-align:center;padding:16px 10px 28px}.result-intro h2{font-size:clamp(26px,5vw,40px);color:var(--navy);margin:12px 0}.result-intro p{color:#75869a;margin:0}
+.result-card{border:1px solid #dce6ef;border-radius:25px;overflow:hidden;background:#f8fbfd;box-shadow:0 10px 30px #1837540d}
+.result-top{position:relative;overflow:hidden;background:linear-gradient(135deg,#16395f,#0d2948);color:white;padding:clamp(25px,5vw,42px)}.result-top:before{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff22;border-radius:50%;right:-110px;top:-190px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}.result-label{font-size:12px;letter-spacing:3px;color:#c2d2e1;font-weight:800}.player-name{font-size:clamp(34px,7vw,54px);font-weight:950;line-height:1.2;margin:24px 0 8px;position:relative}.realname{color:#d2deea;font-size:17px}.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.tag{border:1px solid #ffffff60;border-radius:99px;padding:7px 15px;font-size:13px;color:#eef4fa}
+.result-body{padding:clamp(22px,5vw,38px)}.matchline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--navy);font-weight:850}.matchline strong{font-size:clamp(38px,7vw,54px);letter-spacing:-1px}.meter{height:10px;background:#dce7e0;border-radius:30px;overflow:hidden;margin:10px 0 25px}.meter span{display:block;height:100%;border-radius:30px;background:linear-gradient(90deg,#537f9f,#a8c1d4);width:0;transition:width .8s}
+.info-grid{display:grid;gap:14px}.info-box{background:white;border:1px solid #e0e8ef;border-radius:19px;padding:20px 21px}.info-box h3{font-size:16px;color:#567a9a;letter-spacing:1px;margin:0 0 12px}.info-box p{font-size:15px;line-height:1.95;color:#455a6e;margin:0;white-space:pre-line}.honors{padding-left:20px;margin:0;color:#455a6e;line-height:1.9;font-size:14px}.honors li{padding-left:3px;margin:4px 0}.quote{background:var(--navy);color:white;border-radius:20px;padding:26px 24px;text-align:center;margin:16px 0}.quote .small{font-size:11px;letter-spacing:3px;color:#b8cadb;font-weight:800}.quote blockquote{font-size:clamp(20px,4vw,27px);line-height:1.55;font-weight:900;margin:13px 0 0}.result-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}.disclaimer{text-align:center;color:#8a9aaa;font-size:11px;line-height:1.8;margin:20px 8px 0}
+.hidden{display:none!important}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142f4d;color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
+@media(max-width:560px){.shell{width:min(100% - 18px,850px);padding-top:16px}.topline{margin-bottom:14px}.brand-mark{width:42px;height:42px}.edition{font-size:10px}.panel{border-radius:23px}.features{gap:7px;margin-left:14px;margin-right:14px}.feature{padding:12px 4px}.feature b{font-size:13px}.feature span{font-size:10px}.quiz-actions button{min-width:0;flex:1}.result-body{padding:18px}.info-box{padding:17px}.option{padding:14px}.result-top{padding:25px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topline">
+    <div class="brand"><div class="brand-mark">KPL</div><div><div class="brand-name">KPL PERSONALITY LAB</div><div class="brand-sub">重生之我在KPL打比赛</div></div></div>
+    <div class="edition">YOUR GAME<br>YOUR STORY</div>
+  </header>
+  <main class="panel">
+    <section id="home" class="hero fade">
+      <div class="eyebrow">YOUR KPL ALTER EGO</div>
+      <h1>快来测测你的KPL身份吧</h1>
+      <p class="lead">如果重生之我在KPL打比赛，你会成为谁？<br>用 20 道生活化选择题，解锁你的峡谷人格。</p>
+      <div class="trophy">♛</div>
+      <button class="primary" id="startBtn">开始测试　→</button>
+      <p class="note">共 20 题 · 单选作答 · 约 3 分钟<br>本测试仅供娱乐，不构成专业心理判断。</p>
+      <div class="creator-note">
+        <p>哈喽👋第三个链接成功跟大家见面啦，十分感谢大家进入测评！本网址由<strong>工作的momo</strong>全程制作(全平台同名)小红书号:momo9777，想了解更多测评的可以关注小红书。</p>
+        <p>本链接为小红书付费链接售价0.99，链接收入部分将捐款到春蕾公益计划。</p>
+        <p>再次感谢各位测评者的支持和喜爱！</p>
+        <p>本链接全程手搓，希望大家尊重劳动成果，偷我链接的小程序和用我的链接引流的营销号一辈子发不了财。</p>
+      </div>
+    </section>
+    <div class="features" id="features">
+      <div class="feature"><b>21 位选手</b><span>解锁你的专属身份</span></div>
+      <div class="feature"><b>20 道题目</b><span>从日常选择看性格</span></div>
+      <div class="feature"><b>专属结果卡</b><span>适合截图分享</span></div>
+    </div>
+    <section id="quiz" class="quiz hidden">
+      <div class="quiz-head"><span id="qCount">QUESTION 01 / 20</span><span id="qPercent">5%</span></div>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="questionArea" class="fade">
+        <div class="q-kicker">CHOOSE YOUR ANSWER</div>
+        <h2 class="question" id="questionText"></h2>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="quiz-actions"><button class="ghost" id="prevBtn">← 上一题</button><button class="primary" id="nextBtn" disabled>下一题 →</button></div>
+      <p class="note" style="text-align:center">选最接近你真实反应的答案，没有标准答案。</p>
+    </section>
+    <section id="result" class="result-wrap hidden">
+      <div class="result-intro"><div class="eyebrow">YOUR KPL ALTER EGO · RESULT</div><h2>你的KPL人格结果</h2><p>你的日常行事风格，和这位选手有着奇妙的同频。</p></div>
+      <div class="result-card" id="resultCard">
+        <div class="result-top">
+          <div class="result-label">YOUR KPL ALTER EGO · PERSONALITY MATCH</div>
+          <div class="player-name" id="rName"></div><div class="realname" id="rReal"></div>
+          <div class="tags"><span class="tag" id="rPosition"></span><span class="tag" id="rKeyword"></span></div>
+        </div>
+        <div class="result-body">
+          <div class="matchline"><span>人格匹配度</span><strong id="rMatch">--%</strong></div>
+          <div class="meter"><span id="rMeter"></span></div>
+          <div class="info-grid">
+            <div class="info-box"><h3>你的同频特质</h3><p id="rTraits"></p></div>
+            <div class="info-box"><h3>为什么匹配到 TA</h3><p id="rReason"></p></div>
+            <div class="info-box"><h3>荣誉高光 · 素材整理</h3><ul class="honors" id="rHonors"></ul></div>
+          </div>
+          <div class="quote"><div class="small">YOUR EXCLUSIVE LINE</div><blockquote id="rSlogan"></blockquote></div>
+          <div class="info-box"><h3>给你的专属祝福</h3><p id="rBlessing"></p></div>
+          <div class="info-box" style="border-style:dashed;background:#f8fbfd"><h3>✦ 解锁隐藏彩蛋</h3><p id="rEaster"></p></div>
+          <div class="info-box"><h3>选手名言</h3><p id="rQuote"></p></div>
+        </div>
+      </div>
+      <div class="result-foot"><button class="primary" id="againBtn">再测一次 ↻</button><button class="ghost" id="shareBtn">分享 / 复制结果</button></div>
+      <p class="disclaimer">本网页为趣味人格测试，选手资料及荣誉根据发起者提供的补充素材整理，仅作娱乐交流。<br>非专业心理诊断；如有信息需要修订，以本人最终解释为准。</p>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast">已复制结果文案</div>
+<script>
+const players = [
+{id:"一诺",real:"徐必成",pos:"发育路",key:"极限抗压",traits:"你有一种被压力推到边缘、却总能稳住节奏的韧性。外表看起来云淡风轻，真正遇到关键时刻，反而比平时更专注。",reason:"你的选择多次指向稳定、克制和承担责任。你不一定喜欢成为焦点，但越是局势紧张，越愿意把该做的事做好。发育路的浪漫，是在压力里把输出打满。",honors:["2019 KPL秋季赛、2023世冠KIC、2024—2025多个KPL赛事冠军","2023杭州亚运会金牌；补充素材记载其为两届亚运金牌得主","2023世冠KIC、2024年度总决赛及2025年度总决赛FMVP；多次年度最佳发育路"],easter:"KPL“老艺术家”梗的初代主角之一。早期赛场名场面与团综里的整活反差，让他拥有独特的喜剧浓度。",quote:"勇气是射手的第七件神装",slogan:"许你一诺，万事必成",bless:"愿你永远保有在压力中稳住自己的勇气，也拥有每一次逆风翻盘的底气。"},
+{id:"长生",real:"谢承峻",pos:"中路",key:"节奏指挥",traits:"你擅长观察全局，习惯先理清重点再行动。你不一定是声音最大的人，却常常能在关键时刻帮大家找到方向。",reason:"你的选择体现出规划、判断和团队意识。中路的价值不只在个人操作，更在于用节奏连接整张地图；你也习惯用自己的方式影响周围的人。",honors:["2023世冠KIC、2024挑战者杯、2024年度总决赛及2025 KPL春夏季赛冠军","2024 KPL年度总决赛FMVP、2024年度最佳中路","曾入选2023杭州亚运会国家集训队"],easter:"夺冠后被邀请喊出“重铸中路荣光”，却一度因为超过三个字而卡壳，最后变成大家一起喊的名场面。",quote:"愿得昭君王，携手共长生",slogan:"长风万里，生生不息",bless:"愿你不必声嘶力竭，也能让自己的节奏被世界听见。"},
+{id:"大帅",real:"孟家俊",pos:"游走",key:"全局判断",traits:"你很会读空气，也懂得什么时候主动推进、什么时候给别人空间。你看起来随和，心里却有自己的原则和判断。",reason:"你的答案更偏向协作、观察和适时出手。你不会为了表现而抢镜，而是希望每个人都能在合适的位置发挥作用，这正是优秀游走位的价值。",honors:["2024 KPL夏季赛、年度总决赛、挑战者杯及2025多项赛事冠军","2025 KPL夏季赛决赛MVP；KPL历史第二位辅助位FMVP","2024年度最佳新锐/最佳游走、2025年度KPL助攻王；补充素材记载2026名古屋亚运会金牌"],easter:"辅助位拿到FMVP并不常见，而他用成绩证明：判断、开团与保护，也能成为决定比赛的核心能力。",quote:"目标，下一个冠军！",slogan:"行则将至，所想皆成",bless:"愿你总能在复杂局面里找到最好的解法，也有人看见你的默默付出。"},
+{id:"钟意",real:"陈家豪",pos:"打野",key:"果断突击",traits:"你有明显的反差感：平时松弛随性，遇到目标却会迅速进入状态。你喜欢主动探索，也擅长在混乱中寻找机会。",reason:"你的选择多次体现出行动力、冒险精神和临场判断。你不太愿意被固定路线限制，常常想先试试看，再根据局势调整。",honors:["2024 KPL夏季赛（FMVP）、年度总决赛、挑战者杯及2025多项赛事冠军","2025电竞世界杯FMVP；补充素材记载生涯顶级赛事冠军共7座","2023年度最佳新锐；拥有大司命FMVP皮肤“意贯长戈”"],easter:"他是首位拥有大司命FMVP皮肤的打野选手，皮肤名为“意贯长戈”。",quote:"我就是KPL第一打野",slogan:"野区没有礼貌，只有先到和后到。",bless:"愿你永远有敢闯的勇气，也有在关键时刻稳稳收下胜利的实力。"},
+{id:"轩染",real:"刘明",pos:"对抗路",key:"团队担当",traits:"你不怕承担麻烦，也愿意在团队需要时站出来。你可能有点直来直去，但真正重要的事上很有责任感。",reason:"你的选择偏向担当、执行和团队优先。你不执着于每一次都被夸奖，更在意事情有没有做好、身边的人有没有被照顾到。",honors:["2023世冠KIC、2024多项KPL赛事及2025 KPL春夏季赛、年度总决赛冠军","2025年度最佳对抗路；补充素材记载蝉联该荣誉","全国大赛FMVP出身"],easter:"从全国大赛FMVP到KPL主力，他的亚连大招配合闪现切入，是粉丝熟悉的高光画面之一。",quote:"敢打敢拼，我就是最强边路",slogan:"轩昂浩气，尽染山海",bless:"愿你永远有向前一步的勇气，也有人愿意和你并肩扛下风雨。"},
+{id:"小胖",real:"李达亨",pos:"打野",key:"逆风翻盘",traits:"你骨子里有股不服输的劲。越是被低估，越想证明自己；情绪来得真实，目标也定得直接。",reason:"你的选择显示出强烈的胜负心和自我驱动力。你不太愿意接受别人替你写好的结局，更习惯用行动把局面扳回来。",honors:["2021世冠、2022 KPL夏季赛（FMVP）、2023多项赛事及2024 KPL春季赛冠军","2026 KPL夏季赛（FMVP）；补充素材记载KPL首位4座FMVP打野","2023年度最佳打野、2026年度最佳选手"],easter:"他曾从替补席走到FMVP，也曾在不同队伍夺冠。2026夏决后的宣言延续了他的“归来改写结局”叙事。",quote:"你的胖皇，无限猖狂",slogan:"他们以为击败我就是终结，而我必将归来将之改写",bless:"愿每一次不被看好，都成为你下一次闪闪发光的理由。"},
+{id:"向鱼",real:"蔡佑其",pos:"中路",key:"稳定可靠",traits:"你温和、稳定，习惯把事情一件件做好。你不需要一直站在聚光灯下，但你在意团队是否顺畅，也愿意做可靠的支持者。",reason:"你的答案体现出耐心、稳定和协作意识。你相信长期积累的力量，也懂得一个团队的胜利往往来自许多不抢镜的努力。",honors:["2021世冠、2022 KPL夏季赛、2023 KPL春季赛及挑战者杯冠军","2024首届王者出征杯冠军","2023年度KPL最佳中路"],easter:"在狼队冠军体系的记忆里，向鱼常与Fly等功勋队员一起被提起，是稳定中轴的重要坐标。",quote:"向鱼问水，问的是冠军之路",slogan:"鱼儿心总如水",bless:"愿你温柔而坚定，既能成为别人的依靠，也能被好好照顾。"},
+{id:"Fly",real:"彭云飞",pos:"对抗路",key:"长期主义",traits:"你有很强的韧性和责任感。即使经历挫折，也愿意重新整理状态、继续向前；你相信真正的实力需要时间证明。",reason:"你的选择多次指向坚持、担当和长期投入。你不只关注眼前输赢，也愿意为了重要的人和目标把责任扛起来。",honors:["2017—2023多个KPL联赛、冠军杯及世冠冠军","补充素材记载八冠七FMVP；2024电竞世界杯王者荣耀项目冠军","吉尼斯“总决赛最佳选手数量最多”纪录保持者；2023杭州亚运会火炬手"],easter:"从后厨小工一路走到KPL传奇选手，他的职业经历本身就是一段长期主义故事。",quote:"星光荡开宇宙，Fly闪耀其中",slogan:"一切纷争与对抗的尽头，有我在",bless:"愿你历经起伏仍有少年心气，走过漫长赛程依然相信自己。"},
+{id:"Cat",real:"陈正正",pos:"中路",key:"团队核心",traits:"你善于统筹，也很在意身边人的状态。比起独自获得认可，你更希望大家一起把事情做好；你有自己的影响力，却不一定需要站在最前面。",reason:"你的答案体现出领导、协调和团队意识。你擅长把不同的人连接起来，也愿意在关键时刻承担责任，让团队形成合力。",honors:["2016王者冠军杯、2017多项赛事、2019 KPL春季赛及世冠冠军","2023世冠KIC、2024 KPL夏季赛/挑战者杯及2025电竞世界杯等冠军","2019 KPL春季赛、2019世冠FMVP；KPL第一个双位置冠军"],easter:"Cat的团队价值常被粉丝概括为“FMVP的FMVP”——他不仅自己赢，也曾带动队友走向高光。",quote:"我是QGhappy.cat，我是eStarpro.cat，我是成都AG超玩会.cat",slogan:"有些人拿MVP，有些人制造MVP。",bless:"愿你既有照亮自己的光，也有让身边人发光的能力。"},
+{id:"道崽",real:"杨凯博",pos:"发育路",key:"成长进化",traits:"你不怕从零开始，也愿意在实践中快速成长。即使还没完全准备好，你也可能先抓住机会，再用努力追上期待。",reason:"你的选择偏向好奇、成长和不服输。你相信经验可以积累，能力可以练出来；比起等待完美时机，你更愿意先迈出第一步。",honors:["2023 KPL夏季赛（广州TTG）、2024 KPL春季赛（重庆狼队）冠军","2024王者出征杯、2026挑战者杯冠军","狼队第三位冠军射手；补充素材记载曾连续四次决赛亚军后夺冠"],easter:"ID“道崽”听起来像“刀崽”，但他打的是发育路而不是打野，这个反差很有记忆点。",quote:"杨名天下，我道四方",slogan:"道之所在，虽千万人吾往矣",bless:"愿你不被起点限制，保持成长速度，慢慢成为自己想成为的人。"},
+{id:"钎城",real:"周诣涛",pos:"发育路",key:"沉着抗压",traits:"你习惯先把眼前的事情稳住，不轻易被外界评价带偏。即使遇到不顺，也更愿意复盘、调整，再用实际表现回应。",reason:"你的答案体现出独立、耐心和抗压能力。你知道有些路需要自己先站稳，也相信持续做好每一步，终会等来属于自己的高光。",honors:["2021 KPL春季赛、秋季赛及挑战者杯亚军","2024 KPL王者梦之队成员，随队获得沙特电竞世界杯冠军","2021年度最佳阵容发育路"],easter:"三次总决赛亚军让“金色的雨”成为粉丝心中一份特别的期待，愿好运终会降临。",quote:"太多人的命运像落叶了，只有你，飘起来像金色的雨一样",slogan:"迷人钎钎，剑舞翩翩",bless:"愿你在独自坚持的日子里，也能等到属于自己的金色时刻。"},
+{id:"九尾",real:"许鑫蓁",pos:"中路",key:"锋芒表达",traits:"你表达直接，有自己的审美和判断，不太喜欢拐弯抹角。你可以松弛，也可以锋利；遇到低谷时，你更愿意想办法把自己重新拉回来。",reason:"你的选择表现出鲜明个性、独立判断和复原力。你不一定需要所有人理解，但会用自己的方式把答案交出来。",honors:["2021 KPL春季赛、秋季赛及挑战者杯亚军","入选2023杭州亚运会国家集训队候选名单","2024年作为交流大使随王者梦之队前往沙特；2026微博竞燃之夜年度竞燃关注电竞选手"],easter:"17岁单杀久诚一战成名，被称为“法刺之光”；从低谷重新回到赛场，也是他的故事一部分。",quote:"探草 边线 理智 冷静 活着 选火舞 ban金蝉",slogan:"电竞没有遮天树，唯有九尾降万物",bless:"愿你保留锋芒，也拥有随时重新出发的勇气。"},
+{id:"无畏",real:"杨涛",pos:"游走",key:"适应转型",traits:"你适应力强，面对变化不会只想着退回舒适区。即使换了环境或角色，你也愿意重新学习，找到新的发力方式。",reason:"你的选择多次体现出灵活、勇敢和自我更新。你不害怕推翻旧经验，因为你相信真正重要的是持续成长，而不是被过去定义。",honors:["2020 KPLGT春季赛（FMVP）、2020冬冠、2021 KPL春季赛冠军","2024沙特电竞世界杯KPL梦之队冠军","2020 KPLGT总决赛FMVP；2026 KPL春季赛常规赛最佳选手（据补充素材）"],easter:"他经历过从打野转型游走的调整期，也留下“让三追四的镜”等高光关键词。",quote:"列阵在西，无畏听命",slogan:"野辅各有所长，无畏天下无双",bless:"愿你每次转弯都不是退让，而是找到更适合自己的新路线。"},
+{id:"清融",real:"黄垚钦",pos:"中路",key:"冷静极致",traits:"你低调、专注，习惯把精力放在真正重要的事情上。你不需要时时证明自己，但会在关键节点交出高质量表现。",reason:"你的答案偏向沉稳、专注和关键时刻的执行力。你更相信长期训练与准确判断，而不是用声量换取存在感。",honors:["2020冬冠（FMVP）、2021—2022多项KPL赛事冠军","2024电竞世界杯冠军；补充素材记载2026名古屋亚运会金牌","最年轻KPL大满贯、双FMVP、连续两年年度最佳中路（据补充素材）"],easter:"他以打野身份初登KPL，转型中路后拿下FMVP；西施FMVP皮肤也与他的职业故事相连。",quote:"青龙岂是池中物",slogan:"清河海风，融融月色，共赏之人，就在身侧",bless:"愿你不必喧哗，也能在重要时刻让所有努力被看见。"},
+{id:"花海",real:"罗思源",pos:"打野",key:"天赋韧性",traits:"你有自己的节奏和直觉，擅长主动寻找机会。即使曾经状态起伏，也愿意沉下心来调整，再次证明自己。",reason:"你的选择体现出探索欲、韧性和全局意识。你既敢于抓住机会，也懂得真正的强大不只是高光，更是低谷之后仍能回来。",honors:["2019 KPL春季赛、世冠及2021—2023多个赛事冠军","2023杭州亚运会金牌；2024电竞世界杯冠军","补充素材记载KPL唯一全满贯打野、双FMVP，多次年度最佳打野/最佳选手"],easter:"2019年初登KPL拿下公孙离五杀，2020世冠又有孙尚香五杀；两次高光都来自不同射手英雄。",quote:"答案说明所有",slogan:"打野的尽头是一片海",bless:"愿你既有乘风破浪的勇气，也有穿越低谷后依旧闪耀的韧性。"},
+{id:"久酷",real:"王滔",pos:"游走",key:"主动转型",traits:"你愿意为了更长远的目标调整自己。你不把角色看成固定标签，反而愿意学习新技能，找到新的价值位置。",reason:"你的答案体现出开放、务实和团队意识。你明白改变不等于否定过去，而是为了继续前进，主动换一种方式创造价值。",honors:["2020冬冠、2021 KPL春季赛冠军","2023 KPL夏季赛、2024 KPL夏季赛亚军（辅助位）","双冠一阵射手出身；补充素材称其为活跃选手中成功由射手转游走的代表"],easter:"粉丝熟悉的“烤肠日记作者”“久文姬”，与从抗压射手到游走位的转型故事形成反差。",quote:"白白胖胖，充满希望",slogan:"流水不争先，争的是滔滔不绝",bless:"愿你敢于改变，也始终记得自己一路走来的积累。"},
+{id:"无言",real:"赵昊宇",pos:"对抗路",key:"沉稳兜底",traits:"你给人的感觉可靠、有分寸。平时未必喜欢主动表现，但遇到需要承担的事情，你会认真接住，也愿意为团队多走一步。",reason:"你的选择指向责任感、包容和关键时刻的果断。你可能不是最外放的人，却常常是让别人安心的那个存在。",honors:["2026 KPL春季赛、电竞世俱杯冠军","补充素材记载2026名古屋亚运会金牌","2026 KPL选秀状元"],easter:"AG青训出身，在KSG以新人身份拿下春冠；选秀状元、青训经历与冠军履历构成了青春风暴的一部分。",quote:"真水无香，至帅无言",slogan:"状元签，春冠边，世冠无言，亚运登天",bless:"愿你的可靠被珍惜，你的沉默也总有人懂得。"},
+{id:"小雪",real:"岳彩营",pos:"发育路",key:"可爱反差",traits:"你待人友善，心态相对轻松，但遇到真正想做好的事情时很有冲劲。温柔和坚定并不冲突，你可以可爱，也可以很有力量。",reason:"你的答案呈现出亲和力与执行力并存的特点。你不需要一直表现得强势，关键时刻的果断就是最好的证明。",honors:["2025 ACL王者荣耀冠军、2026 KPL夏季赛冠军","2025王者荣耀电竞世界杯亚军","2025 KPL夏季赛常规赛最佳新锐、第一周最佳选手、第四周最佳发育路"],easter:"新人夺冠潮中，小雪是发育路上被关注的青春力量之一；场下萌感与赛场果断形成反差。",quote:"拂却他年成雪色，如见白雪如见我",slogan:"小雪是特别的一天",bless:"愿你一直保有可爱，也永远不低估自己认真起来的力量。"},
+{id:"句号",real:"何伟嘉",pos:"打野",key:"团队节拍",traits:"你善于跟上团队节奏，也知道什么时候应该主动出击。你不一定每次都要当主角，但会努力在关键节点出现在正确的位置。",reason:"你的答案体现出协作、节奏感和执行力。你愿意相信团队，也能在需要的时候果断行动，让计划真正落地。",honors:["2026 KPL春季赛、电竞世俱杯冠军；补充素材记载2026名古屋亚运会金牌","2026电竞世俱杯FMVP","2026春季赛第六周最佳打野"],easter:"“舞蹈奇才”是粉丝给他的趣味称呼。放在打野身上也很贴切：全场跑动的节奏，确实不能乱。",quote:"须知少年凌云志，曾许人间第一流",slogan:"何惧强敌，嘉定胜局",bless:"愿你始终踩准自己的节拍，在团队里发光，也为自己赢得掌声。"},
+{id:"流浪",real:"张恒",pos:"中路",key:"厚积薄发",traits:"你可能需要一点时间找到自己的位置，但一旦确认方向，就会持续积累、稳步前进。你重视承诺，也愿意承担越来越多的责任。",reason:"你的选择表现出耐心、成长和内在韧性。你不急于证明自己，反而更愿意把准备做足；当机会来临时，你会认真接住。",honors:["2026 KPL春季赛（FMVP）、2026电竞世俱杯冠军","2026 KPL春季赛决赛FMVP、雷霆杯S8 FMVP","KPL 1500/2000助攻里程碑、年度最佳阵容候选人（据补充素材）"],easter:"ID叫“流浪”，却在KSG找到了归宿。2026春决FMVP，是从替补到冠军中单的漫长抵达。",quote:"旧事已过，都变成新的",slogan:"恒心所向，流浪无疆",bless:"愿你走过的弯路都成为抵达的注脚，终会在属于自己的地方闪闪发光。"},
+{id:"小落",real:"王科",pos:"对抗路",key:"慢热爆发",traits:"你面对陌生环境时可能慢热，但熟悉之后真诚、友善又可靠。你愿意踏实训练、补齐短板，关键时刻也能果断切换状态。",reason:"你的答案体现出细腻、克制与行动力并存。你不急着向所有人展示自己，却会在真正重要的时刻拿出勇气和执行力。",honors:["2022全国大赛总冠军及FMVP","杭州亚运会王者荣耀项目金牌","2023 KPL春季赛最佳新锐；2025总擂台赛马超四连超凡MVP"],easter:"补充素材提到，他是亚运会金牌阵容里唯一没有KPL联赛冠军头衔的人，也曾在22岁生日前后谈起找回初心。",quote:"自信。",slogan:"幸福的落笔是小落",bless:"愿你慢慢热爱、认真成长，在自己的节奏里写下漂亮的一笔。"}
+];
+
+// 20题，每个选项映射到不同选手。循环分配让21个结果都有稳定的得分入口；同时用性格维度作为轻量辅助分。
+const dimensions=["行动力","韧性","协作力","判断力","表达力"];
+// 选手五维画像：1—5分。依据发起者提供的选手特点与匹配理由进行趣味化归纳，
+// 这是本测试的设计参数，不代表选手真实心理测评结果。
+const playerProfiles={
+"一诺":[3,5,3,5,2],"长生":[2,4,4,5,2],"大帅":[2,4,5,5,3],
+"钟意":[5,4,3,4,4],"轩染":[5,5,5,3,4],"小胖":[5,5,3,3,5],
+"向鱼":[2,5,5,4,2],"Fly":[3,5,5,5,3],"Cat":[2,5,5,5,4],
+"道崽":[5,4,3,3,4],"钎城":[3,5,2,5,2],"九尾":[4,4,2,4,5],
+"无畏":[5,4,4,3,3],"清融":[2,5,3,5,2],"花海":[5,5,3,4,3],
+"久酷":[3,4,5,4,3],"无言":[3,5,5,4,2],"小雪":[4,3,4,3,5],
+"句号":[4,4,5,4,3],"流浪":[2,5,4,5,2],"小落":[3,4,4,4,2]
+};
+// 20题保持原题干与选项。每题四个选项分别对应一个主维度和一个辅助维度：
+// 0行动力、1韧性、2协作力、3判断力、4表达力。选项不再直接绑定某位选手。
+const questions=[
+["周末突然空出一整天，你最可能？",["立刻出门，临时起意也能玩得尽兴","给自己安排一件想做很久的事","约朋友一起吃饭聊天","在家充电，按自己的节奏慢慢来"]],
+["面对一个完全陌生的任务，你会？",["先动手试，边做边调整","先查资料，弄清楚再开始","找有经验的人交流一下","拆成小步骤，稳稳推进"]],
+["朋友突然向你倾诉烦恼，你通常？",["先陪TA行动起来，解决眼前问题","认真分析原因，给出建议","先听完、安慰，让TA感到被支持","尊重TA的节奏，不急着下结论"]],
+["团队合作时，你更像？",["主动推进进度的人","负责规划和把关的人","照顾氛围、协调大家的人","默默补位、稳定交付的人"]],
+["计划被突发情况打乱，你会？",["马上换方案，先把事情推进","快速判断影响，再决定取舍","和相关的人沟通，重新分工","接受变化，重新整理节奏"]],
+["遇到不公平的评价，你更可能？",["用行动证明，不多解释","复盘自己能改进的部分","找信任的人聊聊","先冷静下来，不让评价影响状态"]],
+["做决定时，你最看重？",["机会来了就要敢于抓住","长期收益和实际可行性","对身边人的影响","风险是否可控、是否稳妥"]],
+["在人群中，你通常？",["主动开启话题，带动气氛","话不多，但观点很明确","擅长照顾每个人的感受","先观察，熟悉后再放开"]],
+["如果一个目标短期看不到结果，你会？",["换个方法继续冲","制定更细的计划坚持做","找伙伴一起互相鼓励","调整预期，持续积累"]],
+["你最受不了哪种情况？",["机会摆在眼前却没人行动","做事没有逻辑和计划","团队成员互相不理解","反复变化、缺少稳定性"]],
+["临近重要 deadline，你的状态？",["越到最后越有冲劲","提前规划，尽量留余量","确认团队每个人都跟得上","保持冷静，一项项完成"]],
+["你更喜欢哪种成就感？",["突破舒适区，完成高难度挑战","把复杂问题理顺并解决","帮助团队一起拿到好结果","长期努力终于得到认可"]],
+["和朋友意见不一致时，你会？",["直接说出想法，快速解决","讲清逻辑和依据","先理解对方为什么这么想","给彼此一点空间，之后再谈"]],
+["你面对失败时的第一反应？",["不服，再来一次","找出关键原因，避免重蹈覆辙","和队友复盘，互相打气","允许自己失落，再慢慢恢复"]],
+["你更偏爱的生活节奏？",["新鲜、自由、有点刺激","有目标、有规划、有进步","有人陪伴、彼此支持","简单稳定、留有自己的空间"]],
+["如果你是游戏里的队友，你最想承担？",["开路抓机会，主动创造局面","判断局势，制定行动节奏","保护队友，做好团队连接","稳定发育，关键时刻站出来"]],
+["面对别人对你的期待，你会？",["把期待变成挑战","先确认目标，再制定路径","不想让信任自己的人失望","按自己的节奏做到最好"]],
+["你更像哪种天气？",["雷阵雨：来得快，行动也快","晴空：清晰、稳定、有方向","微风：温和，能让人放松","雪后：安静、克制、慢慢积蓄力量"]],
+["突然获得一个新机会，你会？",["先抓住再说","评估后制定行动计划","看看能不能和伙伴一起做","确认准备充分后再出发"]],
+["你希望别人记住你的哪一点？",["敢闯敢拼，关键时刻靠得住","有判断力，做事有章法","真诚善良，能让团队更好","沉稳可靠，始终认真"]]
+];
+// 每题四个选项的主维度与辅助维度，按上方 dimensions 的索引排列。
+const primaryDim=[
+[0,1,2,1],[0,3,2,3],[0,3,2,4],[0,3,2,1],[0,3,2,1],
+[0,3,4,1],[0,3,2,1],[4,4,2,1],[0,1,2,1],[0,3,2,1],
+[0,3,2,1],[0,3,2,1],[4,3,2,1],[1,3,2,1],[0,3,2,1],
+[0,3,2,1],[0,3,2,1],[0,3,2,1],[0,3,2,1],[0,3,2,1]
+];
+const secondaryDim=[
+[4,0,4,3],[3,1,4,1],[2,1,4,3],[3,1,4,3],[1,0,4,3],
+[1,1,2,3],[1,1,4,3],[0,3,4,2],[1,3,4,0],[1,1,4,2],
+[1,1,4,0],[1,0,4,3],[0,1,4,3],[3,1,4,0],[1,1,4,2],
+[3,1,4,0],[1,1,4,0],[4,1,4,3],[1,1,4,0],[1,1,4,0]
+];
+// 每个答案给主维度+2、辅助维度+1。分数累加后与21位选手画像计算余弦相似度。
+const answers=questions.map((q,qi)=>q[1].map((label,oi)=>{
+ const vector=[0,0,0,0,0];vector[primaryDim[qi][oi]]+=2;vector[secondaryDim[qi][oi]]+=1;
+ return {label,vector};
+}));
+// 小幅分布校准值：根据随机答题模拟调整，减少画像相近或某些维度天然占优造成的结果偏斜。
+// 校准幅度远小于画像相似度本身，不会替代用户答案成为主要依据。
+const calibrationBias=[-0.0281,0.0053,0.0153,0.0059,-0.0019,0.0136,0.0028,0.0017,0.0096,0.0106,-0.0393,0.0286,-0.0012,-0.0217,-0.0273,0.0062,-0.0039,0.0284,0.0053,-0.0066,-0.0033];
+let current=0, chosen=Array(questions.length).fill(null), lastResult=null;
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("features").classList.toggle("hidden",id!=="home");window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const q=questions[current];$("qCount").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / 20`;$("qPercent").textContent=`${Math.round((current+1)/20*100)}%`;$("progressFill").style.width=`${(current+1)/20*100}%`;$("questionText").textContent=q[0];
+ $("options").innerHTML="";answers[current].forEach((a,i)=>{const b=document.createElement("button");b.className="option"+(chosen[current]===i?" selected":"");b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span></span>`;b.querySelector("span:last-child").textContent=a.label;b.addEventListener("click",()=>{chosen[current]=i;renderQuestion();});$("options").appendChild(b);});
+ $("prevBtn").disabled=current===0;$("prevBtn").style.opacity=current===0?".45":"1";$("nextBtn").disabled=chosen[current]===null;$("nextBtn").textContent=current===19?"生成我的KPL身份 →":"下一题 →";
+ $("questionArea").classList.remove("fade");void $("questionArea").offsetWidth;$("questionArea").classList.add("fade");
+}
+function getResult(){
+ const userVector=[0,0,0,0,0];
+ chosen.forEach((oi,qi)=>{const v=answers[qi][oi].vector;for(let d=0;d<5;d++)userVector[d]+=v[d];});
+ const userNorm=Math.sqrt(userVector.reduce((sum,v)=>sum+v*v,0))||1;
+ const ranked=players.map((player,i)=>{
+   const profile=playerProfiles[player.id];
+   const profileNorm=Math.sqrt(profile.reduce((sum,v)=>sum+v*v,0))||1;
+   const dot=profile.reduce((sum,v,d)=>sum+v*userVector[d],0);
+   const similarity=dot/(profileNorm*userNorm);
+   return {player,similarity,adjusted:similarity+calibrationBias[i],index:i};
+ }).sort((a,b)=>b.adjusted-a.adjusted);
+ const best=ranked[0];
+ const percent=Math.max(85,Math.min(98,Math.round(85+(best.similarity-0.85)*80)));
+ return {player:best.player,percent,similarity:best.similarity,dimensions:userVector};
+}
+function displayResult(){
+ const r=getResult(),p=r.player;lastResult={...r};
+ $("rName").textContent=p.id;$("rReal").textContent=`真名：${p.real}`;$("rPosition").textContent=p.pos;$("rKeyword").textContent=`人格关键词：${p.key}`;
+ $("rMatch").textContent=r.percent+"%";$("rMeter").style.width=r.percent+"%";
+ $("rTraits").textContent=p.traits;$("rReason").textContent=p.reason;$("rSlogan").textContent=p.slogan;
+ $("rBlessing").textContent=p.bless;$("rEaster").textContent="隐藏彩蛋："+p.easter;$("rQuote").textContent="“"+p.quote+"”";
+ $("rHonors").innerHTML="";p.honors.forEach(h=>{const li=document.createElement("li");li.textContent=h;$("rHonors").appendChild(li);});
+ show("result");setTimeout(()=>$("rMeter").style.width=r.percent+"%",80);
+}
+$("startBtn").addEventListener("click",()=>{current=0;chosen=Array(20).fill(null);show("quiz");renderQuestion();});
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{if(chosen[current]===null)return;if(current<19){current++;renderQuestion();}else displayResult();});
+$("againBtn").addEventListener("click",()=>{current=0;chosen=Array(20).fill(null);show("quiz");renderQuestion();});
+$("shareBtn").addEventListener("click",async()=>{const p=lastResult.player;const text=`我的KPL人格是：${p.id}（${p.real}）｜${p.pos}\\n人格关键词：${p.key}\\n匹配度：${lastResult.percent}%\\n${p.slogan}\\n快来测测你的KPL身份吧！`;
+ try{if(navigator.share)await navigator.share({title:"我的KPL人格结果",text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);toast();}else{prompt("复制以下结果分享：",text);}}catch(e){if(e.name!=="AbortError"){try{await navigator.clipboard.writeText(text);toast();}catch(_){}}}
+});
+function toast(){$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800);}
+</script>
+</body>
+</html>
